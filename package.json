@@ -1,0 +1,10 @@
+{
+  "name": "lunch-wheel",
+  "version": "1.0.0",
+  "description": "Daily lunch roulette wheel",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve public",
+    "deploy": "vercel --prod"
+  }
+}
