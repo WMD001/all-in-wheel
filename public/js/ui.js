@@ -60,3 +60,51 @@ function bindModalClose(modalId, hideFn) {
     if (e.target === modal) hideFn();
   });
 }
+
+let dialogResolve = null;
+
+function showDialog({
+  title = '提示',
+  message = '',
+  icon = '💬',
+  confirmText = '知道了',
+  cancelText = '',
+  danger = false
+} = {}) {
+  return new Promise((resolve) => {
+    if (dialogResolve) closeDialog(false);
+    dialogResolve = resolve;
+
+    document.getElementById('dialogIcon').textContent = icon;
+    document.getElementById('dialogTitle').textContent = title;
+    document.getElementById('dialogMessage').textContent = message;
+
+    const actions = document.getElementById('dialogActions');
+    actions.innerHTML = '';
+
+    if (cancelText) {
+      const cancelBtn = document.createElement('button');
+      cancelBtn.className = 'btn-secondary';
+      cancelBtn.textContent = cancelText;
+      cancelBtn.addEventListener('click', () => closeDialog(false));
+      actions.appendChild(cancelBtn);
+    }
+
+    const okBtn = document.createElement('button');
+    okBtn.className = danger ? 'btn-danger' : 'btn-primary';
+    okBtn.textContent = confirmText;
+    okBtn.addEventListener('click', () => closeDialog(true));
+    actions.appendChild(okBtn);
+
+    document.getElementById('dialogModal').classList.add('show');
+  });
+}
+
+function closeDialog(result) {
+  document.getElementById('dialogModal').classList.remove('show');
+  if (dialogResolve) {
+    const resolve = dialogResolve;
+    dialogResolve = null;
+    resolve(result);
+  }
+}

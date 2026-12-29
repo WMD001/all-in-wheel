@@ -45,9 +45,17 @@
 
 <div class="result-modal" id="resultModal">
   <div class="result-content">
-    <h2>🎉 结果</h2>
-    <div class="result-name" id="resultName"></div>
-    <button>好的</button>
+    <div class="result-banner">
+      <div class="result-badge">🎉</div>
+      <p class="result-tip">恭喜抽中</p>
+    </div>
+    <div class="result-body">
+      <div class="result-name" id="resultName"></div>
+      <div class="result-actions">
+        <button class="btn-primary" id="resultOkBtn">好的</button>
+        <button class="btn-secondary" id="resultAgainBtn">再抽一次</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -58,6 +66,19 @@
     <div class="btn-group">
       <button>保存</button>
       <button class="btn-secondary">取消</button>
+    </div>
+  </div>
+</div>
+
+<div class="result-modal dialog-modal" id="dialogModal">
+  <div class="result-content">
+    <div class="result-banner">
+      <div class="result-badge" id="dialogIcon">💬</div>
+      <p class="result-tip" id="dialogTitle">提示</p>
+    </div>
+    <div class="result-body">
+      <p class="dialog-message" id="dialogMessage"></p>
+      <div class="result-actions" id="dialogActions"></div>
     </div>
   </div>
 </div>

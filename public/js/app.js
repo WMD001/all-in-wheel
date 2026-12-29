@@ -50,8 +50,29 @@ function bindEvents() {
     if (e.key === 'Enter') handleSaveConfig();
   });
 
+  document.getElementById('resultOkBtn').addEventListener('click', hideResultModal);
+  document.getElementById('resultAgainBtn').addEventListener('click', () => {
+    hideResultModal();
+    handleSpin();
+  });
+
   bindModalClose('resultModal', hideResultModal);
   bindModalClose('configModal', hideConfigModal);
+  bindModalClose('dialogModal', () => closeDialog(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      hideResultModal();
+      hideConfigModal();
+      closeDialog(false);
+    }
+  });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => drawWheel(items, getRotation()), 100);
+  });
 }
 
 function handleSpin() {
@@ -93,13 +114,21 @@ function handleConfigChange(name) {
   }
 }
 
-function handleDeleteConfig() {
+async function handleDeleteConfig() {
   const name = getCurrentConfigName();
   if (getAllConfigNames().length <= 1) {
-    alert('至少保留一个配置');
+    showDialog({ title: '无法删除', message: '至少保留一个配置', icon: '⚠️' });
     return;
   }
-  if (!confirm(`确定删除配置 "${name}" 吗？`)) return;
+  const confirmed = await showDialog({
+    title: '删除配置',
+    message: `确定删除配置「${name}」吗？此操作不可撤销。`,
+    icon: '🗑️',
+    confirmText: '删除',
+    cancelText: '取消',
+    danger: true
+  });
+  if (!confirmed) return;
   deleteConfig(name);
   items = getItems();
   renderConfigSelect(getAllConfigNames(), getCurrentConfigName());
@@ -124,7 +153,7 @@ function handleImport(event) {
       drawWheel(items);
     })
     .catch((err) => {
-      alert(err.message);
+      showDialog({ title: '导入失败', message: err.message, icon: '⚠️' });
     });
   event.target.value = '';
 }
